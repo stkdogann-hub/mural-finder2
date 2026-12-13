@@ -17,7 +17,7 @@
                ABD dışı / uluslararası ("INT") çağrıları EKLEME. Sıtkı'nın isteği, 2026-12-06.
                Dosyanın sonundaki ABD süzgecini silme.
 */
-window.MURAL_UPDATED="2026-12-05";
+window.MURAL_UPDATED="2026-12-12";
 const WSM="https://transformationproject.westsidemarket.org/wp-content/uploads/2026/11/";
 window.MURAL_DATA = [
  {id:"westfield-nj",title:"Gumbert Park Murals",org:"Westfield Public Arts Commission",city:"Westfield",state:"NJ",deadline:"2026-11-15",
@@ -111,7 +111,7 @@ window.MURAL_DATA = [
  {id:"sjsu",title:"SJSU \"Never Again is Now!\" Mural",org:"San José State University",city:"San José",state:"CA",deadline:"2027-01-12",
   budgetText:"$75.000 – $200.000 (tahmini)",budgetMax:200000,type:"mural",fl:"hayir",flNote:"İhale listesine göre Batı Yakası'nda ikamet şartı var (tercihen Kaliforniya).",
   desc:"Japon Amerikalıların II. Dünya Savaşı'nda toplama kamplarına gönderilmesini anan tarihi mural (RFP). Kapsam: konsept, tasarım, malzeme, uygulama.",
-  url:"https://bidbanana.thebidlab.com/bid/NkHvrr2fPFA3fkRirpCg",src:"Bid Banana (ihale toplayıcı)",verify:"Yalnızca üçüncü taraf listede bulundu; SJSU satın alma sayfasından doğrula (SJSU-RFP-00000831-2026)."},
+  url:"https://bidbanana.thebidlab.com/bid/NkHvrr2fPFA3fkRirpCg",src:"Bid Banana (ihale toplayıcı)",verify:"10 Aralık 2026: proje sayfasından doğrulandı. Son tarih 12 Ocak 2027 15:00 PST, CSUBUY üzerinden. Kuzey cephe yaklaşık 74 ft genişlik, 16–28 ft yükseklik. Şart: Batı Yakası'nda ikamet. Bütçe resmi sayfada yazmıyor (tahmin üçüncü taraftan)."},
  {id:"fwcc",title:"Fort Worth Convention Center",org:"Kevin Barry Art Advisory",city:"Fort Worth",state:"TX",deadline:"2027-01-29",star:true,
   budgetText:"Toplam program $4,9 milyon · alan başına bütçe ayrı",budgetMax:4900000,type:"kamu",fl:"evet",flNote:"Teksas'ta yaşayan/çalışan sanatçılara öncelik veriliyor; ulusal ve uluslararası sanatçılar da benzer ölçekte deneyimle değerlendiriliyor. 18+, ABD'de çalışma izni ve büyük ölçekli kamusal sanat deneyimi şart.",
   size:"Mural kabul eden duvarlar: 11th St atrium 43 × 48 ft · 13th St atrium 41 × 14 ft · Grab & Go 20 × 13 ft · South Concourse 2 × (26 ft 5 in × 29 ft)",
@@ -293,7 +293,57 @@ window.MURAL_DATA = [
   desc:"Kamu-özel ortaklığıyla mural finansmanı. Sanatçı bir mülk sahibiyle ortak olup duvarı kendisi bulur; tasarım, proje şartları ve bakım sözleşmesi iki tarafça imzalanır. Mural en az 5 yıl korunmalı; onaydan sonra 1 yıl içinde bitmeli. Ödenek bütçeye bağlı, başvuru garanti değil. Royal Palm Beach'e yakın (≈ 1 saat).",
   need:"Önce AIPP personeliyle ön görüşme (zorunlu). Sonra çevrimiçi başvuru: tüm proje ortakları (mülk sahibi dahil), imzalı tasarım/şartlar/bakım sözleşmesi; gerekirse izinler. İletişim: (772) 463-3253, 2401 SE Monterey Rd, Stuart.",
   verify:"Başvuruyu sanatçının mı mülk sahibinin mi yapacağı sayfada net değil; ön görüşmede sor.",
-  url:"https://www.martin.fl.us/resource/martin-murals-program-application",info:"https://www.martin.fl.us/MartinMurals",src:"Martin Arts – Calls to Artists",added:"2026-12-03"}
+  url:"https://www.martin.fl.us/resource/martin-murals-program-application",info:"https://www.martin.fl.us/MartinMurals",src:"Martin Arts – Calls to Artists",added:"2026-12-03"},
+ {id:"ocala-otrak-chalk-2027",title:"OTrak Chalk Walk 2027 – Profesyonel Tebeşir Yarışması",org:"City of Ocala Cultural Arts",city:"Ocala",state:"FL",deadline:null,soon:"Başvuru tarihi henüz ilan edilmedi",
+  budgetText:"Nakit ödül (2025: $1.000 / $500 / $250 halk oyu)",budgetMax:1000,type:"kamu",fl:"evet",flNote:"Resmi sayfa (2026): \"The professional competition is open to artists currently working and residing in the state of Florida.\" Başvuru ücretsiz.",
+  wall:"Tuscawilla Art Park kaldırımları, 213 NE 5th Street, Ocala (tebeşir). Etkinlik 30 Ocak 2027, 10:00–16:00.",
+  desc:"Tuscawilla Art Park Series'in açılış etkinliği olan profesyonel ve öğrenci tebeşir yarışması. Profesyonel kategori yalnızca Florida'da yaşayan sanatçılara açık; nakit ödüller. 3D tebeşir işin için Florida'da görünürlük.",
+  need:"Geçmiş yıllarda çevrimiçi form, artinfo@ocalafl.gov e-postası ya da postayla başvuru (City of Ocala Cultural Arts, 201 SE 3rd St., 2nd Floor, Ocala, FL 34471).",
+  verify:"2027 başvuru formu ve son tarihi resmi sayfada henüz yok (sayfa 2026 için 'kapalı' diyor). 2027 tarihi WFTV haberlerinde (23 Eylül ve 1 Kasım 2026) doğrulandı. 2027 ödül tutarları ve 3D'ye izin verilip verilmediği yazmıyor; artinfo@ocalafl.gov adresine sor.",
+  url:"https://www.ocalafl.gov/government/city-departments-a-h/growth-management/cultural-arts/cultural-arts-events/otrak-chalk-walk",info:"https://www.wftv.com/news/local/ocala-seeks-artists-fourth-annual-otrak-chalk-walk-jan-30/RA2R6XIJWVBSFBADMCRQ4BPPCM/",src:"WFTV + City of Ocala",added:"2026-12-06"},
+ {id:"farmington-hills-murals",title:"Outdoor Mural Program – Grand River Avenue",org:"City of Farmington Hills – Economic Development",city:"Farmington Hills",state:"MI",deadline:null,
+  budgetText:"Proje başına belirtilmemiş (sanatçının kalem kalem bütçesine ve fona göre)",budgetMax:0,type:"mural",fl:"evet",flNote:"Resmi sayfa: \"The program is open to all artists of varying experience levels, including those who do not live in Farmington Hills.\" Michigan'lı sanatçılar özellikle teşvik ediliyor (Oakland County Times). Başvuru ücreti yazmıyor.",
+  wall:"Grand River Avenue koridoru boyunca dış duvarlar (ileride genişleyebilir). Duvar konumları, fotoğrafları ve ölçüleri başvuru formunda gösteriliyor.",
+  desc:"Şehir, Grand River Avenue boyunca bir dış mekân mural serisi için sanatçı arıyor (4 Aralık 2026'da duyuruldu). Ödeme projenin kapsamına, önerilen bütçeye ve mevcut fona göre belirleniyor. Başvuruda doğrudan tasarım öneriliyor; büyük ölçekli dış mekân deneyimi aranıyor.",
+  need:"Çevrimiçi başvuru: konsept, ön çizim (rendering), renk paleti, en fazla 10 önceki iş örneği, zaman çizelgesi, kalem kalem bütçe. Önce Outdoor Mural Policy PDF'ini oku. Yardım: Economic Development (248) 871-2506.",
+  verify:"Son tarih ve ödeme aralığı resmi sayfada yok; duvar ölçüleri yalnızca form içinde. Seyahat/konaklama yazmıyor (Michigan).",
+  url:"https://form.jotform.com/263054379942061",info:"https://www.fhgov.com/business/outdoor-mural-program/",src:"Oakland County Times + City of Farmington Hills",added:"2026-12-08"},
+ {id:"broward-pe-ct25-vip",title:"Port Everglades Cruise Terminal 25 – VIP Güvenlik Salonu Muralı",org:"Broward County Cultural Division – Public Art & Design / Port Everglades",city:"Fort Lauderdale",state:"FL",deadline:"2026-12-21",star:true,
+  budgetText:"$60.000 (her şey dahil) · kısa listeye $500, finaliste $1.500 tasarım ödeneği",budgetMax:60000,type:"mural",fl:"evet",flNote:"Çağrı metni: \"open to professional artists, 18 years of age or older, living in South Florida (Broward, Martin, Miami-Dade, Monroe or Palm Beach counties), and who have completed a minimum of five (5) public art projects with a budget of $25,000 or more.\" Royal Palm Beach, Palm Beach County içinde → uygun. Ayrıca elektrikli platform (MEWP) sertifikası olan ya da almaya hazır olmak isteniyor.",
+  size:"Duvar 1: 24 ft yükseklik × 76 ft uzunluk (1.824 sq ft) · Duvar 2: 24 × 20 ft (480 sq ft)",
+  wall:"İki iç duvar; Cruise Terminal 25'in VIP güvenlik tarama salonu (2025 Eller Drive, Fort Lauderdale). Yüzey malzemesi yazmıyor; bütçe duvar hazırlığı ve koruyucu üst kat dahil. Çağrı PDF'inde yalnızca terminalin dış görünüşü var, iç duvar fotoğrafı/planı yok.",
+  desc:"Port Everglades ve Broward Kültür Bölümü, VIP güvenlik salonundaki iki büyük iç duvar için \"cesur, etkileyici, soyut\" bir mural istiyor; dinginlik, akışkanlık ve hareket hissi, mekânın mimari akışıyla uyumlu. Önce yeterlilik (RFQ) değerlendirmesi; kısa listedekiler en az bir ay içinde konsept tasarım hazırlar. Büyük ölçekli iç mekân illüzyonu için uygun bir yüzey.",
+  need:"Özgeçmiş/CV, ilgili işlerden 10 dijital görsel (her görselde tek iş), açıklamalı görsel listesi (ad, başlık, yıl, malzeme, ölçü, yer, proje bütçesi, görsel no), kısa ilgi beyanı. Başvuru Submittable üzerinden. İletişim: Sophie Blachet, sblachet@broward.org, 954-357-4795.",
+  verify:"Başvuru ücreti çağrıda yazmıyor (Broward çağrıları genelde ücretsiz). 'En az 5 adet $25.000+ kamusal sanat projesi' şartını karşıladığını kontrol et. Sigorta şartları ve uygulama takvimi PDF'te belirtilmemiş. Çağrı Broward standart sanatçı sözleşmesine atıf yapıyor.",
+  url:"https://browardcountyculturaldivision.submittable.com/submit",info:"https://explore.publicartarchive.org/wp-content/uploads/2026/10/Call-to-Artist_CT25-Mural.pdf",src:"EntryThingy (Florida listesi) + Broward Cultural Division",added:"2026-12-10"},
+ {id:"pintura-2027",title:"Pintura Project 2027",org:"Pintura Project",city:"Orlando",state:"FL",deadline:"2027-01-15",
+  budgetText:"Ücret/stipend belirtilmemiş",budgetMax:0,type:"mural",fl:"evet",flNote:"Orlando'da; yerel, ulusal ve uluslararası sanatçılar seçiliyor.",
+  wall:"Etkinlik alanında canlı boyanan duvarlar; formda küçük/orta/büyük duvar tercihi var.",
+  desc:"Orlando'nun graffiti ve mural etkinliği. 20 Mart 2027'de tek gün canlı boyama, DJ ve MC eşliğinde.",
+  need:"Online form: ad, sanatçı adı/tag, e-posta, telefon, sanatçı türü, duvar boyutu ve konum tercihi, tüm gün katılım, şartların kabulü.",
+  verify:"Son tarih (15 Ocak 2027) yalnızca Instagram görselinde var, resmi sitede yazmıyor. Ödeme, malzeme ve başvuru ücreti bilgisi yok; ödemesiz olabilir, sor.",
+  url:"https://pinturaprojectcfl.com/pages/artists-sign-up",info:"https://pinturaprojectcfl.com",src:"Instagram + resmi site",added:"2026-12-10"},
+ {id:"okc-i44-mlk",title:"I-44 & N MLK Ave Underpass (Adventure District)",org:"Oklahoma Arts Council / ODOT (Art in Public Places)",city:"Oklahoma City",state:"OK",deadline:"2027-01-10",
+  budgetText:"$350.000 (her şey dahil)",budgetMax:350000,type:"kamu",fl:"evet",flNote:"İkamet şartı yok. Şart: daha önce $200.000 üzeri bütçeli kamusal sanat projesinde deneyim.",
+  wall:"Otoyol alt geçidi; eser 2D veya 3D olabilir ama yalnızca betona doğrudan boyanmış mural olmamalı. En az 15 yıl dayanmalı.",
+  desc:"Adventure District girişi; çevre toplulukların tarihi ve kültürü. Topluluk katılımı var. 2028 Olimpiyatları öncesi kurulacak. Finalistlere $2.000 honorarium.",
+  need:"Online başvuru formu: CV, 5 önceki iş görseli (ekip için en fazla 15), görsel açıklamaları. E-posta/posta kabul edilmiyor.",
+  verify:"$200.000 üzeri proje deneyimi şartı sende yok (en büyük işin $55.000); büyük olasılıkla uygun değilsin.",
+  url:"https://oklahoma.gov/arts/publicart/calls-for-artists/okc-public-art-trail--interstate-44-and-n--martin-luther-king-jr.html",info:"https://oklahoma.gov/content/dam/ok/en/arts/documents/public-art/OAPP_RFQ_ODOT_AdvDistrict_MLK_111226.pdf",src:"Instagram + Oklahoma Arts Council resmi RFQ",added:"2026-12-10"},
+ {id:"chain-of-parks-3d-2027",title:"Chain of Parks – Chalk Art Oasis (3D anamorfik)",org:"Chain of Parks Art Festival / LeMoyne Arts",city:"Tallahassee",state:"FL",deadline:"2027-02-01",star:true,
+  budgetText:"$2.000 (her şey dahil, yol masrafı dahil) + malzeme en fazla $100",budgetMax:2000,type:"kamu",fl:"evet",flNote:"Florida'da; ulusal çapta tanınmış sokak sanatçıları aranıyor.",
+  size:"Yaklaşık 10 × 20 ft (çapraz)",wall:"Asfalt; tebeşir ve boya ile geçici 3D anamorfik eser",
+  desc:"17–18 Nisan 2027 festivalinde 4 sanatçı canlı 3D anamorfik eser yapacak. En az iki kişinin içinde poz verebileceği, asfaltla etkileşimli (kırılan, düşen, gölge) tasarım isteniyor. Kuzey Florida temaları tercih ediliyor. Hazırlık 16 Nisan 15:00'ten sonra. Sonuç Şubat'ın ilk haftası.",
+  need:"Eventeny başvurusu: kaba konsept eskiz(ler)i (ziyaretçilerin nasıl poz vereceği belirtilmeli) + önceki sokak sanatı örnekleri. W-9 gerekli.",
+  url:"https://www.eventeny.com/events/2027-chain-of-parks-art-festival-31317/",info:"https://chainofparks.org/chalk-art-oasis/",src:"Web araması + resmi başvuru sayfası",added:"2026-12-11"},
+ {id:"weho-arc-level5",title:"Aquatic & Recreation Center Level 5 – Kalıcı Duvar Eseri (RFQ)",org:"City of West Hollywood – Arts Division (Urban Art)",city:"West Hollywood",state:"CA",deadline:"2027-01-13",
+  budgetText:"$72.000 sanatçı ücreti (toplam proje $250.000; üretim/kurulum şehir tarafından, en fazla $169.000) · 3 yarı finaliste $3.000",budgetMax:72000,type:"kamu",fl:"evet",flNote:"Çağrı metni: \"This is an open call to arts professionals based in the United States.\" Florida'dan başvurulabilir. Başvuru ücreti yazmıyor.",
+  size:"Her biri yaklaşık 16 ft yükseklik × 29,5 ft genişlik (birden fazla duvar)",
+  wall:"Kuzeye bakan büyük iç/yarı açık duvarlar; asansörlerin yanında ve havuz girişinin dışında, 5. kat (8750 El Tovar Place). West Hollywood Park'tan görünüyor; yakınında Virginia Court Motel Diver neon eseri var.",
+  desc:"Şehir, 'Inventing Traditions' temalı, en az 20 yıl dayanacak kalıcı, duvara bağlı bir eser istiyor; konu su/rekreasyon olmak zorunda değil. Sanatçı topluluk katılımını yürütür, tasarlar ve 'Final Art Plan' hazırlar. İllüzyonlu büyük duvar için uygun bir yüzey olabilir.",
+  need:"JotForm başvurusu: iletişim bilgileri, ön yazı (PDF), en fazla 2 sayfa CV (PDF), en fazla 10 görsellik portfolyo (PDF; proje, yer, müşteri bilgileriyle). Tek başvuru. İletişim: Marcus Mitchell, mmitchell@weho.org.",
+  verify:"Doğrudan boyalı mural kabul edilip edilmediği yazmıyor; üretim ve kurulumu şehrin yapması baskı/karo/panel gibi bir üretim yöntemine işaret ediyor olabilir. Tam RFQ PDF'i formdan bağlantılı; ölçü/malzeme ayrıntısı için oku. Yarı finalist sunumu yüz yüze; seyahat $3.000 ödeneğe dahil.",
+  url:"https://form.jotform.com/262775722655164",info:"https://www.weho.org/community/arts-and-culture/creative-plan/-fsiteid-1",src:"ArtGoat + City of West Hollywood resmi başvuru formu",added:"2026-12-11"}
 ];
 
 /* ABD süzgeci: ABD dışı kayıtlar listede gösterilmez (silme) */
