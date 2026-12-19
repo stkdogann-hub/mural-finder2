@@ -157,6 +157,7 @@ footer{margin-top:44px;color:var(--muted);font-size:12.5px;text-align:center}
         <button class="btn primary" id="addBtn">+ Fırsat ekle</button>
         <button class="btn" id="exportBtn">Yedek indir</button>
         <button class="btn" id="importBtn">Yedek yükle</button>
+        <button class="btn" id="folderBtn" hidden>Bilgisayardaki klasöre bağla</button>
         <input type="file" id="importFile" accept="application/json" hidden>
       </div>
     </div>
@@ -209,7 +210,7 @@ async function api(opts={}){return fetch("/api/sync",opts)}
 let cloudStamp=0,changeSeq=0,pushActive=false,syncTimer=null;
 function setSync(text,kind=""){const e=document.querySelector("#sync");if(e){e.textContent=text;e.className="sync "+kind}}
 function localSave(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
-function save(){localSave();changeSeq++;clearTimeout(syncTimer);syncTimer=setTimeout(pushCloud,500);setSync("Değişiklikler kaydediliyor…","work")}
+function save(){localSave();klasoreYaz();changeSeq++;clearTimeout(syncTimer);syncTimer=setTimeout(pushCloud,500);setSync("Değişiklikler kaydediliyor…","work")}
 async function pushCloud(seed=false){
   if(pushActive)return;syncTimer=null;pushActive=true;const sent=changeSeq;
   try{const r=await api({method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({data:mem})});if(!r.ok)throw 0;
@@ -219,7 +220,7 @@ async function pushCloud(seed=false){
 async function pullCloud(initial=false){
   if(pushActive||(!initial&&syncTimer))return;
   try{const r=await api({cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
-    if(j.data&&j.updatedAt>cloudStamp){mem={state:j.data.state||{},custom:Array.isArray(j.data.custom)?j.data.custom:[]};cloudStamp=j.updatedAt;localSave();render()}
+    if(j.data&&j.updatedAt>cloudStamp){mem={state:j.data.state||{},custom:Array.isArray(j.data.custom)?j.data.custom:[]};cloudStamp=j.updatedAt;localSave();klasoreYaz();render()}
     if(!j.data&&initial){await pushCloud(true)}else setSync("Tüm cihazlarla senkronize","ok")
   }catch(e){setSync("Çevrimdışı — yerel kopya korundu","err")}
 }
@@ -391,6 +392,41 @@ $("#importBtn").onclick=()=>$("#importFile").click();
 $("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||typeof j.state!=="object"||!Array.isArray(j.custom))throw 0;mem={state:j.state,custom:j.custom.map(c=>Object.assign({},c,{custom:true}))};save();render();toast("Yedek yüklendi")}catch(x){toast("Geçersiz yedek dosyası")}};
   r.readAsText(f);e.target.value=""};
+
+/* ---------- BİLGİSAYARDAKİ KLASÖR (asıl kopya) ----------
+   Chrome/Edge: bir kez klasör seçilir; her değişiklikte "mural-defterim-kayitlar.json"
+   o klasöre yazılır, ayrıca her gün "yedekler/mural-defterim-YYYY-AA-GG.json" bırakılır.
+   Desteklemeyen tarayıcı (Safari): günde bir kez yedek dosyası otomatik indirilir. */
+var FS_OK=typeof window.showDirectoryPicker==="function";
+var dirH=null,dirOk=false,dirTimer=null;
+function idb(mode,fn){return new Promise((res,rej)=>{const o=indexedDB.open("muralDefterimKlasor",1);
+  o.onupgradeneeded=()=>o.result.createObjectStore("h");o.onerror=()=>rej(o.error);
+  o.onsuccess=()=>{const t=o.result.transaction("h",mode);const r=fn(t.objectStore("h"));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}})}
+async function dosyaYaz(dir,ad,metin){const f=await dir.getFileHandle(ad,{create:true});const w=await f.createWritable();await w.write(metin);await w.close()}
+async function klasoreYazHemen(){
+  if(!dirH||!dirOk)return;
+  try{const metin=JSON.stringify(mem,null,2);await dosyaYaz(dirH,"mural-defterim-kayitlar.json",metin);
+    const y=await dirH.getDirectoryHandle("yedekler",{create:true});const ad="mural-defterim-"+new Date().toISOString().slice(0,10)+".json";
+    await dosyaYaz(y,ad,metin)
+  }catch(e){dirOk=false;folderUI()}
+}
+function klasoreYaz(){if(!dirH||!dirOk)return;clearTimeout(dirTimer);dirTimer=setTimeout(klasoreYazHemen,1500)}
+function folderUI(){const b=$("#folderBtn");if(!FS_OK){b.hidden=true;return}b.hidden=false;
+  b.textContent=dirH?(dirOk?"Klasöre kaydediliyor ✓":"Klasöre kaydetmeye devam et"):"Bilgisayardaki klasöre bağla"}
+async function izinVar(h,iste){const o={mode:"readwrite"};if(await h.queryPermission(o)==="granted")return true;return iste?(await h.requestPermission(o))==="granted":false}
+$("#folderBtn").onclick=async()=>{
+  try{if(!dirH||dirOk){dirH=await window.showDirectoryPicker({id:"muralDefterim",mode:"readwrite"});await idb("readwrite",st=>st.put(dirH,"dir"))}
+    dirOk=await izinVar(dirH,true);folderUI();if(dirOk){await klasoreYazHemen();toast("Kayıtlar bilgisayardaki klasöre yazılıyor")}
+  }catch(e){}};
+async function klasorBaslat(){
+  if(!FS_OK){/* Safari vb.: günde bir kez otomatik yedek indir */
+    const bugun=new Date().toISOString().slice(0,10);let son="";try{son=localStorage.getItem("muralDefterim.sonYedek")||""}catch(e){}
+    if(son!==bugun&&(mem.custom.length||Object.keys(mem.state).length)){setTimeout(()=>{$("#exportBtn").click();try{localStorage.setItem("muralDefterim.sonYedek",bugun)}catch(e){}},4000)}
+    return}
+  try{dirH=await idb("readonly",st=>st.get("dir"))||null;if(dirH)dirOk=await izinVar(dirH,false)}catch(e){dirH=null}
+  folderUI();if(dirOk)klasoreYaz()
+}
+klasorBaslat();
 
 $("#q").oninput=e=>{F.q=e.target.value;renderLists()};
 $("#sort").onchange=e=>{F.sort=e.target.value;renderLists()};
