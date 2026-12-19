@@ -1,7 +1,9 @@
 // Mural Defterim bulut eşitlemesi — Cloudflare Pages Functions sürümü.
 // GET  -> { data: {state, custom} | null, updatedAt: <ms> }
 // PUT  { data } -> { ok, updatedAt }
-// Erişim: Cloudflare ortam değişkeni (secret) MURAL_ANAHTAR, istek başlığı x-mural-anahtar.
+// Erişim: anahtarsız (kullanıcı isteği, 2026-12-19) — hiçbir cihazda anahtar sorulmaz.
+// Güvenlik ağı: her gün ilk kayıttan önce önceki hâl "yedek-YYYY-AA-GG" olarak 30 gün saklanır.
+// MURAL_ANAHTAR (varsa) yalnızca eski Netlify kaydını bir kez taşımak için kullanılır.
 // Depo: KV namespace, bağlama adı MURAL_KV.
 // Taşıma: KV boşsa ilk doğru anahtarlı GET'te eski Netlify kaydı bir kez buraya kopyalanır.
 
@@ -29,15 +31,23 @@ async function eskiVeriyiTasi(env, anahtar) {
   }
 }
 
+// Günün ilk yazımından önce mevcut kaydı yedekler (30 gün tutulur).
+async function gunlukYedek(env) {
+  try {
+    const yk = "yedek-" + new Date().toISOString().slice(0, 10);
+    if (await env.MURAL_KV.get(yk)) return;
+    const simdiki = await env.MURAL_KV.get(KEY);
+    if (simdiki) await env.MURAL_KV.put(yk, simdiki, { expirationTtl: 60 * 60 * 24 * 30 });
+  } catch {}
+}
+
 export async function onRequest({ request, env }) {
-  const secret = env.MURAL_ANAHTAR;
-  if (!secret) return json({ error: "Sunucuda MURAL_ANAHTAR ayarlı değil." }, 500);
+  const secret = env.MURAL_ANAHTAR || "";
   if (!env.MURAL_KV) return json({ error: "Sunucuda MURAL_KV bağlı değil." }, 500);
-  if (request.headers.get("x-mural-anahtar") !== secret) return json({ error: "Anahtar yanlış." }, 401);
 
   if (request.method === "GET") {
     let saved = await env.MURAL_KV.get(KEY, { type: "json" });
-    if (!saved) saved = await eskiVeriyiTasi(env, secret);
+    if (!saved && secret) saved = await eskiVeriyiTasi(env, secret);
     return json(saved ?? { data: null, updatedAt: 0 });
   }
 
@@ -53,6 +63,7 @@ export async function onRequest({ request, env }) {
       return json({ error: "Geçersiz veri." }, 400);
     }
     const updatedAt = Date.now();
+    await gunlukYedek(env);
     await env.MURAL_KV.put(KEY, JSON.stringify({ data: { state: d.state, custom: d.custom }, updatedAt }));
     return json({ ok: true, updatedAt });
   }

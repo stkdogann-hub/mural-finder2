@@ -204,12 +204,8 @@ const COLORS=["--y","--p","--m","--l","--s","--o"];
 /* ---------- KALICI DURUM ---------- */
 const KEY="muralFinder.v1"; let mem={state:{},custom:[]};
 try{const s=localStorage.getItem(KEY);if(s)mem=Object.assign(mem,JSON.parse(s))}catch(e){}
-function anahtar(ask){let k="";try{k=localStorage.getItem("muralDefterim.anahtar")||""}catch(e){}
-  if((!k||ask)&&typeof prompt==="function"){k=(prompt("Bulut anahtarını gir (her cihazda bir kez):",k)||"").trim();try{if(k)localStorage.setItem("muralDefterim.anahtar",k)}catch(e){}}
-  return k}
-async function api(opts={}){let k=anahtar(false);let r=await fetch("/api/sync",{...opts,headers:{...(opts.headers||{}),"x-mural-anahtar":k}});
-  if(r.status===401){k=anahtar(true);if(k)r=await fetch("/api/sync",{...opts,headers:{...(opts.headers||{}),"x-mural-anahtar":k}})}
-  return r}
+/* Bulut eşitlemesi anahtarsız: hiçbir cihazda anahtar sorulmaz. */
+async function api(opts={}){return fetch("/api/sync",opts)}
 let cloudStamp=0,changeSeq=0,pushActive=false,syncTimer=null;
 function setSync(text,kind=""){const e=document.querySelector("#sync");if(e){e.textContent=text;e.className="sync "+kind}}
 function localSave(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
