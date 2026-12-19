@@ -44,10 +44,9 @@ function readLocal(){
   try{const s=JSON.parse(localStorage.getItem("muralFinder.v1")||"null");if(s&&s.state){userState=s.state;userCustom=Array.isArray(s.custom)?s.custom:[];sync.mode="bu tarayıcı";sync.at=new Date()}}catch(e){}
 }
 async function readCloud(){
-  let k="";try{k=localStorage.getItem("muralDefterim.anahtar")||""}catch(e){}
-  if(!k||location.protocol==="file:")return;
+  if(location.protocol==="file:")return;
   try{
-    const r=await fetch("/api/sync",{headers:{"x-mural-anahtar":k},cache:"no-store"});  // yalnızca GET
+    const r=await fetch("/api/sync",{cache:"no-store"});  // yalnızca GET
     if(!r.ok)throw 0;
     const j=await r.json();
     if(j&&j.data&&j.data.state){userState=j.data.state;userCustom=Array.isArray(j.data.custom)?j.data.custom:[];sync.mode="bulut";sync.at=new Date();sync.ok=true}
