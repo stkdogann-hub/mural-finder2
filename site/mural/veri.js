@@ -463,7 +463,22 @@ window.MURAL_DATA = [
   desc:"12–14 Mart 2027'de sokakta canlı tebeşir eserleri. Festival önceki yıllarda 3D/anamorfik tebeşir işleriyle tanıtıldı; uzmanlığına doğrudan uyuyor. Sonuçlar 2 Şubat 2027'ye kadar bildirilecek.",
   need:"Google Form (forms.gle/ySwWFYFqx5C3xWDTA): önceki işlerden görseller; sayfaya göre başvurunun en önemli kısmı bu. Tebeşir, alet ve malzemeyi sanatçı getiriyor. Üç gün de müsait olmak gerekiyor. Soru: info@bayarts.org, 850-640-3670.",
   verify:"Ücret tutarı, alan ölçüsü ve yol/konaklama için kimin \"uygun\" sayıldığı yazmıyor; başvurmadan önce sor. Tebeşir sayfasında başvuru ücreti geçmiyor; aynı festivalin $25 ücretli Zapplication ilanı ayrı görünüyor (sanat satış alanı). Sayfanın girişinde \"2025 festival\" yazıyor, büyük olasılıkla eski metin. UpTown Art Expo (13–14 Mart 2027) ile tarihleri çakışıyor.",
-  url:"https://www.flluxeartsfestival.com/chalk-artists",info:"https://www.flluxeartsfestival.com/get-involved",src:"FLLUXE resmi sayfası",added:"2026-12-26"}
+  url:"https://www.flluxeartsfestival.com/chalk-artists",info:"https://www.flluxeartsfestival.com/get-involved",src:"FLLUXE resmi sayfası",added:"2026-12-26"},
+ {id:"msp-airport-roster",title:"Arts@MSP – Havalimanı Kamusal Sanatçı Havuzu (RFQ)",org:"Airport Foundation MSP / Arts@MSP",city:"Minneapolis – Saint Paul",state:"MN",deadline:null,
+  budgetText:"Projeye göre değişir (sayfada tutar yok; $175.000 üstü işler ayrıca kurul onayı ister)",budgetMax:0,type:"roster",fl:"evet",flNote:"ABD'de ikamet eden profesyonel sanatçılara açık (\"residing in the United States\"); bölge sanatçıları tercih ediliyor. Öğrenciler başvuramıyor.",
+  size:"Projeye göre değişir",
+  wall:"Tek bir duvar yok; Terminal 1 ve 2'nin iç ve dış alanları.",
+  desc:"Minneapolis–St. Paul Havalimanı'ndaki geçici ve kalıcı kamusal sanat işleri için sanatçı havuzu. İki veya üç boyutlu, cam ya da seramik karo gibi dayanıklı malzemeye aktarılabilen işler aranıyor. Başvuru sürekli açık; değerlendirme yılda iki kez, ağustos ve şubatta.",
+  need:"Submittable üzerinden: sanatçı açıklaması ve web bağlantıları, 1–2 sayfa özgeçmiş, 10–15 iş görseli, görsel listesi (bütçelerle), 3 profesyonel referans.",
+  verify:"Sayfada \"mural\" kelimesi geçmiyor; duvara doğrudan boyamanın kabul edilip edilmediğini sor. Şubat değerlendirmesinin kesin günü ve başvuru ücreti yazmıyor. Havuza girmek iş garantisi değil.",
+  url:"https://airportfoundationmsp.submittable.com/submit/be69184f-fbdc-405f-aada-8f783e6475c2/request-for-qualifications-for-public-artist-roster",info:"https://forecastpublicart.org/consulting/artist-support/artist-opportunities/",src:"Arts@MSP resmi başvuru sayfası",added:"2026-12-26"},
+ {id:"moca-nomi-plaza-2027",title:"Art on the Plaza 2027 – Güney Florida Sanatçılarına Çağrı",org:"Museum of Contemporary Art North Miami (MOCA)",city:"North Miami",state:"FL",deadline:"2027-01-16",
+  budgetText:"Tutar yazmıyor; müze üretim, kurulum ve etkinlik desteği veriyor",budgetMax:0,type:"kamu",fl:"dogrula",flNote:"\"South Florida-based artists\" isteniyor. Royal Palm Beach coğrafi olarak uyuyor, ancak sayfa hangi ilçelerin sayıldığını yazmıyor.",
+  wall:"Müzenin meydanı: bina cephesi, mimari öğeler, ortadaki havuz veya serbest duran parçalar kullanılabiliyor. Yeni palmiyelere bir şey bağlanamaz.",
+  desc:"Müze meydanı için mekâna özel, geçici kamusal sanat önerileri. Mart 2027'den itibaren sergilenecek. Cephe kullanılabildiği için optik illüzyon veya anamorfik bir öneri düşünülebilir; bu bizim yorumumuz, çağrıda mural özellikle geçmiyor.",
+  need:"Müzenin başvuru portalından (wkf.ms/4jHO7wE) proje önerisi ve destekleyici belgeler; belge listesi sayfada yazmıyor.",
+  verify:"Sanatçı ücreti, üretim bütçesi, cepheye boya yapılıp yapılamayacağı, istenen belgeler ve başvuru ücreti yazmıyor; başvurmadan önce müzeye sor.",
+  url:"https://www.mocanomi.org/posts/art-on-the-plaza---call-to-south-florida-artists-2027",src:"MOCA North Miami resmi sayfası",added:"2026-12-26"}
 ];
 
 /* ABD süzgeci: ABD dışı kayıtlar listede gösterilmez (silme) */
