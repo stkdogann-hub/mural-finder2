@@ -220,11 +220,14 @@ async function pushCloud(seed=false){
 async function pullCloud(initial=false){
   if(pushActive||(!initial&&syncTimer))return;
   try{const r=await api({cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();
-    if(j.data&&j.updatedAt>cloudStamp){mem={state:j.data.state||{},custom:Array.isArray(j.data.custom)?j.data.custom:[]};cloudStamp=j.updatedAt;localSave();klasoreYaz();render()}
+    if(j.data&&j.updatedAt>cloudStamp){mem={state:j.data.state||{},custom:Array.isArray(j.data.custom)?j.data.custom:[]};cloudStamp=j.updatedAt;localSave();klasoreYaz();if(markApplied())save();render()}
     if(!j.data&&initial){await pushCloud(true)}else setSync("Tüm cihazlarla senkronize","ok")
   }catch(e){setSync("Çevrimdışı — yerel kopya korundu","err")}
 }
 const st=id=>mem.state[id]||(mem.state[id]={status:"yeni",note:""});
+/* veri.js'te applied alanı olan kayıtlar "Başvuruldu" sayılır (Claude, 2026-12-16) */
+function markApplied(){let c=false;BASE.forEach(o=>{if(!o.applied)return;const s=st(o.id);if(s.status==="tamam")return;s.status="tamam";
+  const n="Başvuruldu: "+o.applied+(o.appliedVia?" · "+o.appliedVia:"")+(o.appliedNote?" · "+o.appliedNote:"");s.note=s.note?n+"\n"+s.note:n;c=true});return c}
 const all=()=>BASE.concat(mem.custom);
 
 /* ---------- YARDIMCILAR ---------- */
@@ -430,6 +433,7 @@ klasorBaslat();
 
 $("#q").oninput=e=>{F.q=e.target.value;renderLists()};
 $("#sort").onchange=e=>{F.sort=e.target.value;renderLists()};
+if(markApplied())localSave();
 render();
 setInterval(render,60*60*1000);
 pullCloud(true);
