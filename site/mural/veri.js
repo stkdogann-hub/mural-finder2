@@ -18,7 +18,7 @@
                ABD dışı / uluslararası ("INT") çağrıları EKLEME. Sıtkı'nın isteği, 2026-12-06.
                Dosyanın sonundaki ABD süzgecini silme.
 */
-window.MURAL_UPDATED="2026-12-26";
+window.MURAL_UPDATED="2026-12-27";
 const WSM="https://transformationproject.westsidemarket.org/wp-content/uploads/2026/11/";
 window.MURAL_DATA = [
  {id:"westfield-nj",title:"Gumbert Park Murals",org:"Westfield Public Arts Commission",city:"Westfield",state:"NJ",deadline:"2026-11-15",
@@ -478,7 +478,14 @@ window.MURAL_DATA = [
   desc:"Müze meydanı için mekâna özel, geçici kamusal sanat önerileri. Mart 2027'den itibaren sergilenecek. Cephe kullanılabildiği için optik illüzyon veya anamorfik bir öneri düşünülebilir; bu bizim yorumumuz, çağrıda mural özellikle geçmiyor.",
   need:"Müzenin başvuru portalından (wkf.ms/4jHO7wE) proje önerisi ve destekleyici belgeler; belge listesi sayfada yazmıyor.",
   verify:"Sanatçı ücreti, üretim bütçesi, cepheye boya yapılıp yapılamayacağı, istenen belgeler ve başvuru ücreti yazmıyor; başvurmadan önce müzeye sor.",
-  url:"https://www.mocanomi.org/posts/art-on-the-plaza---call-to-south-florida-artists-2027",src:"MOCA North Miami resmi sayfası",added:"2026-12-26"}
+  url:"https://www.mocanomi.org/posts/art-on-the-plaza---call-to-south-florida-artists-2027",src:"MOCA North Miami resmi sayfası",added:"2026-12-26"},
+ {id:"georgetown-tx-screening-wall",title:"Light and Water Works Plaza – Sanatsal Perde Duvar",org:"City of Georgetown Arts & Culture",city:"Georgetown",state:"TX",deadline:"2026-12-31",
+  budgetText:"$50.000 (malzeme ve kurulum ekipmanı dahil)",budgetMax:50000,type:"kamu",fl:"evet",flNote:"\"All professional artists over the age of 18.\" İkamet şartı yazmıyor. Yol, konaklama ve sorumluluk sigortası sanatçıya ait.",
+  wall:"Kütüphane ile 1911 tarihli Light & Water Works binası arasındaki meydanda, teknik ekipmanı gizleyen çitin yerine yapılacak yeni duvar. Temeli ve çelik direkleri şehir yapıyor.",
+  desc:"Teknik ekipmanı gizlerken sanat eseri olarak da çalışan bir perde duvar tasarlanıp kurulacak. Dikdörtgen panellerle sınırlı değil. Alanın tarihine değinmesi ve yanındaki kalıcı heykelin malzeme ve rengiyle uyumlu olması isteniyor. Finalistler 19 Ocak 2027'de belli olur; Mart 2027'de alan ziyareti zorunlu, kurulum 31 Temmuz 2027'ye kadar bitmeli.",
+  need:"Submittable üzerinden tek tasarım: konsept metni, en fazla 5 tasarım görseli, yapısal notlar ve kurulum planı, önceki işlerden 5–10 görsel, sanatçı açıklaması, özgeçmiş. Ücretsiz. Soru: Amanda Still, 512-930-8471.",
+  verify:"Duvar ölçüsü yazmıyor; boyalı panelin kabul edilip edilmediği de belirtilmemiş (klasik mural değil, üretim gerektiriyor). Başvurmadan önce ikisini de sor.",
+  url:"https://artsgeorgetown.submittable.com/Submit",info:"https://visit.georgetown.org/arts/screening_lww.php",src:"Georgetown resmi çağrı sayfası",added:"2026-12-27"}
 ];
 
 /* ABD süzgeci: ABD dışı kayıtlar listede gösterilmez (silme) */
