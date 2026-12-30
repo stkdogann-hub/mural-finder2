@@ -18,7 +18,7 @@
                ABD dışı / uluslararası ("INT") çağrıları EKLEME. Sıtkı'nın isteği, 2026-12-06.
                Dosyanın sonundaki ABD süzgecini silme.
 */
-window.MURAL_UPDATED="2026-12-29";
+window.MURAL_UPDATED="2026-12-30";
 const WSM="https://transformationproject.westsidemarket.org/wp-content/uploads/2026/11/";
 window.MURAL_DATA = [
  {id:"westfield-nj",title:"Gumbert Park Murals",org:"Westfield Public Arts Commission",city:"Westfield",state:"NJ",deadline:"2026-11-15",
